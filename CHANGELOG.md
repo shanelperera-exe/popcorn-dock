@@ -23,3 +23,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 - Development guides in `docs/development/`: local setup (`setup.md`), testing strategy (`testing.md`), code quality standards (`code-quality.md`), and Git workflow (`git-workflow.md`).
 - Implementation planning in `docs/implementation/`: structured requirements and MVP acceptance criteria (`requirements.md`) and milestone-based roadmap (`roadmap.md`).
 - Architecture Decision Records (ADRs 0001–0005) in `docs/decisions/`.
+
+### Phase 2 — Backend Foundation (M2.1 in progress)
+
+#### Added
+- Self-contained backend package with locked dependencies, Ruff/Mypy/Pytest configuration, and an import smoke test.
+- Loopback-bound PostgreSQL and Redis Compose services, a non-root backend image, and Makefile developer commands.
+- GitHub Actions quality workflow and pull-request / issue templates.

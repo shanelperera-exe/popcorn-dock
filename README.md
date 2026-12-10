@@ -1,7 +1,7 @@
 # Popcorn Dock
 
-> **Current Project Status:** Phase 1 — Architecture, Planning & Documentation.  
-> No application source code, database models, API endpoints, or background workers have been implemented yet. Implementation begins in Phase 2 following approval of this specification.
+> **Current Project Status:** Phase 2 — Backend Foundation (M2.1 in progress).
+> The Python package, quality tooling, local PostgreSQL/Redis services, backend image, and smoke test are in place. Application configuration, APIs, persistence, and workers will be implemented in later Phase 2 milestones.
 
 **Popcorn Dock** is a backend-first **media availability monitoring and download management platform** for tracking movies and TV shows, monitoring availability across authorised sources, receiving release notifications, and explicitly managing downloads through integrated cloud download providers.
 

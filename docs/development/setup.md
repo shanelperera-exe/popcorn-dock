@@ -1,14 +1,14 @@
 # Development Setup Guide
 
-> **Status:** Planned setup workflow (Phase 1). The `backend/` package, `docker-compose.yml`, and `Makefile` described below will be created during **Phase 2 — Backend Foundation**.
+> **Status:** M2.1 setup is available. API, migration, and worker commands remain planned for their later milestones.
 
-This guide documents the prerequisites, local environment configuration, and planned workflow for developing **Popcorn Dock**.
+This guide documents the prerequisites, local environment configuration, and workflow for developing **Popcorn Dock**.
 
 ---
 
 ## 1. Prerequisites
 
-Ensure the following tools are installed on your workstation before Phase 2 begins:
+Ensure the following tools are installed:
 
 - **Python 3.12+**
 - **`uv`** (Python package & virtualenv manager: https://docs.astral.sh/uv/)
@@ -23,70 +23,58 @@ Ensure the following tools are installed on your workstation before Phase 2 begi
    ```bash
    cp .env.example .env
    ```
-2. Generate real local secrets (never commit `.env` to Git):
-   ```bash
-   # API bearer token
-   python3 -c "import secrets; print(secrets.token_urlsafe(48))"
-
-   # Fernet encryption key for provider credentials
-   python3 -c "from cryptography.fernet import Fernet; print(Fernet.generate_key().decode())"
-   ```
-3. Populate `API_AUTH_TOKEN`, `CREDENTIALS_ENCRYPTION_KEY`, and PostgreSQL passwords in `.env`.
+2. Set `POSTGRES_PASSWORD` in `.env` and use the same local password in `DATABASE_URL`. Keep `.env` uncommitted.
+3. API bearer-token and credential-encryption values in the template are placeholders; real values will be required when M2.2 configuration is implemented.
 4. Confirm local services bind strictly to `127.0.0.1` (`APP_HOST=127.0.0.1`).
 
 ---
 
-## 3. Planned Local Startup Workflow (Available in Phase 2+)
-
-Once Phase 2 initialises `docker-compose.yml` and `backend/`:
+## 3. Local Development Workflow
 
 ### 3.1 Start Backing Services (PostgreSQL & Redis)
 ```bash
-docker compose up -d postgres redis
+make infra-up
+make infra-status
 ```
 PostgreSQL and Redis ports will be mapped strictly to loopback (`127.0.0.1:5432`, `127.0.0.1:6379`) in local development.
+If port `5432` is already in use, create a local, ignored `docker-compose.override.yml` to map PostgreSQL to an unused loopback port, then update the port in `DATABASE_URL`.
 
 ### 3.2 Install Python Dependencies
 ```bash
-cd backend
-uv sync --all-groups
+make install
 ```
 
-### 3.3 Run Database Migrations
+### 3.3 Build the Backend Image
 ```bash
-cd backend
-uv run alembic upgrade head
+make docker-build
+```
+The image installs locked runtime dependencies and the package. It does not start an API server until the application entry point is implemented.
+
+### 3.4 Run Quality Checks
+```bash
+make check
 ```
 
-### 3.4 Start the API Server
+### 3.5 Validate Compose Configuration
 ```bash
-cd backend
-uv run uvicorn popcorn_dock.main:app --host 127.0.0.1 --port 8000 --reload
-```
-In `development` mode, interactive API documentation will be available at `http://127.0.0.1:8000/docs`.
-
-### 3.5 Start Background Workers & Scheduler (Phase 2 / Phase 4+)
-```bash
-# Worker (personal dev can listen to all queues in one process)
-cd backend
-uv run celery -A popcorn_dock.workers.celery_app worker --loglevel=info -Q monitoring,downloads,notifications
-
-# Scheduler (Celery Beat)
-uv run celery -A popcorn_dock.workers.celery_app beat --loglevel=info
+make compose-check
 ```
 
 ---
 
-## 4. Planned Verification Commands (Available in Phase 2+)
+## 4. Later Phase Commands
 
-Run all quality gates inside `backend/` before opening a pull request:
+The following workflows become available after their application modules are implemented:
 
 ```bash
-uv run ruff format --check .
-uv run ruff check .
-uv run mypy src tests
-uv run pytest
+cd backend
+uv run alembic upgrade head
+uv run uvicorn popcorn_dock.main:app --host 127.0.0.1 --port 8000 --reload
+uv run celery -A popcorn_dock.workers.celery_app worker --loglevel=info -Q monitoring,downloads,notifications
+uv run celery -A popcorn_dock.workers.celery_app beat --loglevel=info
 ```
+
+Database migrations and API startup arrive in M2.2/M2.3; background workers are added as their task modules are implemented.
 
 ---
 

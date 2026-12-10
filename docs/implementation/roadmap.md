@@ -1,7 +1,7 @@
 # Implementation Roadmap
 
-> **Current Phase:** Phase 1 — Architecture, Planning & Documentation (Complete upon maintainer approval).  
-> **Next Phase:** Phase 2 — Backend Foundation (Begins only after explicit user approval).
+> **Current Phase:** Phase 2 — Backend Foundation (M2.1 in progress).
+> **Phase 1:** Approved; implementation began after explicit maintainer approval.
 
 Development is divided into **8 phases** broken into small, independently verifiable milestones. Each milestone delivers testable vertical or foundational progress without large, risky merges.
 
@@ -11,8 +11,8 @@ Development is divided into **8 phases** broken into small, independently verifi
 
 | Phase | Name | Goal | Status |
 |---|---|---|---|
-| **Phase 1** | Planning & Documentation | Finalise architecture, schema, API, security, standards, ADRs, roadmap | **In Review** |
-| **Phase 2** | Backend Foundation | Package scaffold, config, DB/Alembic, Celery/Redis, auth/security, health, CI | Planned |
+| **Phase 1** | Planning & Documentation | Finalise architecture, schema, API, security, standards, ADRs, roadmap | **Complete** |
+| **Phase 2** | Backend Foundation | Package scaffold, config, DB/Alembic, Celery/Redis, auth/security, health, CI | **In Progress** |
 | **Phase 3** | Core Domain Functionality | Media catalog, watchlists, release normalisation, matching, deduplication | Planned |
 | **Phase 4** | Availability Monitoring | Source adapters, rate limiting, circuit breaker, scheduled/manual monitoring jobs | Planned |
 | **Phase 5** | Download Management | Encrypted provider accounts, provider adapters, manual downloads, status sync | Planned |
