@@ -1,0 +1,17 @@
+Metadata-Version: 2.4
+Name: popcorn-dock
+Version: 0.1.0
+Summary: Backend-first media availability monitoring and download management platform
+Requires-Python: >=3.12
+Requires-Dist: fastapi
+Requires-Dist: uvicorn
+Requires-Dist: pydantic
+Requires-Dist: pydantic-settings
+Requires-Dist: sqlalchemy
+Requires-Dist: psycopg[binary]
+Requires-Dist: alembic
+Requires-Dist: httpx
+Requires-Dist: celery
+Requires-Dist: redis
+Requires-Dist: structlog
+Requires-Dist: cryptography
