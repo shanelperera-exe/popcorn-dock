@@ -52,6 +52,7 @@ typecheck:
 	cd backend && $(UV) run mypy src tests
 
 test:
-	cd backend && $(UV) run pytest
+	cd backend && $(UV) run pytest --cov=popcorn_dock --cov-fail-under=85
+	cd backend && $(UV) run coverage report --include='src/popcorn_dock/infrastructure/security/*' --fail-under=95
 
 check: format-check lint typecheck test
